@@ -1,6 +1,6 @@
 # 机场航站楼前交通中心调度优化数据集仓库
 
-本仓库用于数学建模赛题“机场航站楼前交通中心调度优化”的基础数据构建。当前阶段只做数据集生成、数据校验和数据说明，不包含调度优化模型或求解代码。
+本仓库用于数学建模赛题“机场航站楼前交通中心调度优化”的基础数据构建。当前为第二版数据集：在第一版真实宏观口径和基础单日 CSV 上，新增航站楼交通中心逻辑拓扑、三类道路交通组、90 天面板数据、节点级排队状态、STID 输入张量和 MPC 容量约束表。当前阶段只做数据集生成、数据校验和数据说明，不包含调度优化模型或求解代码。
 
 研究对象：
 
@@ -43,7 +43,8 @@
 
 - `method/plan.txt`：后续建模方法的总体思路，主要服务于论文和模型设计。
 - `method/data_make_method1.md`：数据集构建参考方案，说明真实数据、合成数据、字段设计、校验规则和扰动场景。
-- `method/dataset_build_v1/README.md`：第一版数据集构建方案，记录本阶段实际采用的数据口径和生成流程。
+- `method/data_make_method2.md`、`method/data_make_method3`：第二版 STID/MPC 数据构建参考。
+- `method/dataset_build_v1/README.md`：第二版基于 v1 的数据集构建方案，记录当前采用的数据口径和生成流程。
 
 ### `scripts/`
 
@@ -101,7 +102,24 @@ python scripts\build_dataset.py
 - `time_slots.csv`：96 行。
 - 机场-时段型表：PVG 和 HGH 各 96 行，共 192 行。
 - `mode_choice_params.csv`：2 个机场 × 5 类时段，共 10 行。
-- `scenario_perturbation_config.csv`：6 个扰动场景。
+- `passenger_arrival_90days.csv`：2 个机场 × 90 天 × 96 时段，共 17,280 行。
+- `queue_node_level.csv`：2 个机场 × 90 天 × 96 时段 × 8 个服务节点，共 138,240 行。
+- `traffic_center_nodes.csv`：PVG_T1、PVG_T2、HGH_T3、HGH_T4 四个逻辑交通中心，共 48 个节点。
+- `traffic_center_edges.csv`：四个逻辑交通中心的有向边，共 56 条边。
+- `scenario_perturbation_config.csv`：7 个 v2 扰动场景。
+
+第二版新增输出：
+
+- `transport_group_params.csv`：三类道路交通组和轨道分流比例。
+- `passenger_transport_group_demand.csv`：三类道路交通组旅客和车辆需求。
+- `traffic_center_nodes.csv`、`traffic_center_edges.csv`：航站楼交通中心逻辑拓扑。
+- `passenger_arrival_90days.csv`：90 天 15 分钟粒度到达客流面板。
+- `rail_diversion_timeseries.csv`：轨道交通分流旅客量。
+- `queue_node_level.csv`：节点级队列、等待时间和拥堵指数。
+- `mpc_state_capacity.csv`：MPC 调度约束用节点服务能力。
+- `stid_mapping_pvg.json`、`stid_mapping_hgh.json`：STID 索引映射。
+- `stid_features_pvg.npy`、`stid_features_hgh.npy`：STID 特征张量，形状均为 `[90, 96, 8, 7]`。
+- `stid_feature_schema.csv`：STID 张量特征维说明。
 
 ### `data/metadata/`
 
@@ -121,6 +139,16 @@ python scripts\build_dataset.py
 - `transferred_assumption`：从 PVG 公开参数迁移到 HGH 的假设。
 - `assumed`：缺少真实观测时设置的第一版参数假设。
 - `synthetic`：由脚本按规则生成的可复现合成数据。
+
+## 第二版交通组口径
+
+第二版以三类道路交通组构建拥堵瓶颈和调度数据：
+
+- `taxi_ride_hailing`：出租车和网约车，灵活点对点接送，受供给波动影响明显。
+- `bus_public`：机场巴士和公交，车辆数少但受班次/泊位约束。
+- `private_car`：私家车，进入停车或上客区，调度可控性较低。
+
+轨道交通使用 `rail_diversion` 表示，只做人流分流，不进入道路排队和拥堵指数计算。
 
 ## 当前数据集适用范围
 
@@ -142,6 +170,10 @@ python scripts\build_dataset.py
 - 各交通方式旅客数之和等于 `arrival_passengers`。
 - 队列长度、等待时间、服务能力不能为负。
 - `congestion_index` 必须在 0 到 1 之间。
+- 第二版交通组比例加轨道分流比例必须闭合为 1。
+- 拓扑边必须引用已存在节点，轨道分流边不得标记为道路边。
+- `queue_node_level.csv` 不允许出现 `rail_diversion` 队列。
+- STID 特征不得为负，节点级 `congestion_index` 必须在 0 到 1 之间。
 
 ## 后续扩展建议
 

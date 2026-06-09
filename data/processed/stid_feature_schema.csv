@@ -1,0 +1,8 @@
+﻿feature_index,feature_name,source_type
+0,demand_vehicles,synthetic
+1,supply_vehicles,synthetic
+2,service_capacity_vehicles,synthetic
+3,queue_length_vehicles,synthetic
+4,passenger_wait_time_min,synthetic
+5,driver_wait_time_min,synthetic
+6,congestion_index,synthetic

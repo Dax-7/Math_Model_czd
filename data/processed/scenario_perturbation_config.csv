@@ -1,7 +1,8 @@
-﻿scenario_id,scenario_name,description,passenger_arrival_multiplier,taxi_supply_multiplier,ride_hailing_supply_multiplier,service_capacity_multiplier,start_slot_id,end_slot_id,scenario_probability,scenario_parameter_source_type
-S0,baseline,基准日，无额外扰动,1.0,1.0,1.0,1.0,1,96,0.45,assumed
-S1,arrival_surge_evening,晚高峰到达旅客增加,1.25,1.0,1.0,1.0,69,84,0.18,assumed
-S2,taxi_supply_shortage_night,夜间出租车供给下降,1.0,0.72,0.95,1.0,85,96,0.12,assumed
-S3,bad_weather_capacity_drop,恶劣天气导致服务能力下降,1.1,0.9,0.9,0.78,49,88,0.1,assumed
-S4,ride_hailing_platform_delay,网约车接驾延迟,1.0,1.0,0.65,0.92,57,80,0.08,assumed
-S5,lane_incident_short,局部车道短时受阻,1.05,0.85,0.85,0.62,73,80,0.07,assumed
+﻿scenario_id,scenario_name,description,passenger_arrival_multiplier,taxi_ride_hailing_supply_multiplier,bus_public_supply_multiplier,private_car_demand_multiplier,service_capacity_multiplier,start_slot_id,end_slot_id,scenario_probability,scenario_parameter_source_type
+S0,baseline,基准场景,1.0,1.0,1.0,1.0,1.0,1,96,0.4,assumed
+S1,arrival_surge_evening,晚高峰到达旅客增加,1.25,1.0,1.0,1.0,1.0,69,84,0.18,assumed
+S2,taxi_ride_hailing_supply_shortage,出租车与网约车供给下降,1.0,0.72,1.0,1.0,1.0,73,96,0.13,assumed
+S3,bus_public_frequency_drop,机场巴士和公交发车频率下降,1.0,1.0,0.7,1.0,1.0,57,84,0.1,assumed
+S4,private_car_parking_pressure,私家车停车与上客压力上升,1.08,1.0,1.0,1.35,1.0,65,84,0.08,assumed
+S5,heavy_rain_capacity_drop,强降雨导致道路服务能力下降,1.12,0.88,0.9,1.05,0.72,45,88,0.07,assumed
+S6,rail_diversion_loss,轨道交通分流能力下降，部分旅客转向道路,1.0,1.1,1.06,1.04,0.92,65,96,0.04,assumed

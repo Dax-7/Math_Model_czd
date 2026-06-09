@@ -65,6 +65,64 @@
 - `start_slot_id`, `end_slot_id`: 扰动生效时段。
 - `scenario_probability`: 场景权重，可用于后续鲁棒性评估。
 
+## data/processed/transport_group_params.csv
+
+- `taxi_ride_hailing_ratio`: 出租车和网约车合并后的道路需求比例。
+- `bus_public_ratio`: 机场巴士和公交合并后的道路需求比例。
+- `private_car_ratio`: 私家车道路需求比例。
+- `rail_diversion_ratio`: 轨道交通分流比例，不进入道路拥堵队列。
+- `roadway_demand_ratio`: 三类道路交通组比例之和。
+
+## data/processed/passenger_transport_group_demand.csv
+
+- `{group}_passengers`: 三类道路交通组对应旅客量。
+- `{group}_vehicles`: 按平均载客量折算的车辆需求。
+- `rail_diversion_passengers`: 轨道交通分流旅客量。
+- `roadway_passenger_share`: 轨道分流后进入航站楼前道路系统的旅客占比。
+
+## data/processed/traffic_center_nodes.csv
+
+- `terminal_id`: 逻辑航站楼交通中心编号。
+- `node_id`, `node_type`: 逻辑拓扑节点编号与类型。
+- `transport_group`: 节点服务的交通组。
+- `storage_capacity_vehicles`: 蓄车池或停车设施容量。
+- `service_capacity_vehicles_per_15min`: 15 分钟服务能力。
+- `is_road_congestion_node`: 是否进入道路拥堵建模。
+
+## data/processed/traffic_center_edges.csv
+
+- `from_node`, `to_node`: 有向拓扑边。
+- `edge_type`: 边的功能类型。
+- `lane_count`, `free_flow_time_min`, `capacity_vehicles_per_15min`: MPC 约束和瓶颈分析用参数。
+- `is_roadway`: 是否为道路边；轨道分流边为 0。
+
+## data/processed/passenger_arrival_90days.csv
+
+- `date`, `day_type`, `weather_type`: 90 天面板外部特征。
+- `arrival_passengers`: 分机场、分日期、分 15 分钟时段到达旅客量。
+- `daily_multiplier`: 日期类型和天气共同形成的日需求乘子。
+
+## data/processed/rail_diversion_timeseries.csv
+
+- `rail_diversion_passengers`: 被轨道交通吸收的旅客量。
+- `roadway_passengers_after_diversion`: 轨道分流后仍进入道路系统的旅客量。
+
+## data/processed/queue_node_level.csv
+
+- `terminal_id`, `node_id`, `transport_group`, `sub_mode`: 节点级道路排队状态索引。
+- `demand_vehicles`, `supply_vehicles`, `service_capacity_vehicles`: STID/MPC 共用状态和约束输入。
+- `queue_length_vehicles`, `passenger_wait_time_min`, `driver_wait_time_min`, `congestion_index`: 节点级拥堵状态。
+
+## data/processed/mpc_state_capacity.csv
+
+- 分节点、分时段的有效服务能力和存储容量，用于 MPC 调度约束。
+
+## data/processed/stid_mapping_*.json 与 stid_features_*.npy
+
+- `stid_mapping_*.json`: STID 的日期、时段、节点索引和特征列顺序。
+- `stid_features_*.npy`: 形状为 `[date, slot, node, feature]` 的节点级特征张量。
+- `stid_feature_schema.csv`: 张量最后一维的特征解释。
+
 ## source_type 字段
 
 每个关键数值字段均带有对应的 `*_source_type` 字段：
