@@ -1,0 +1,3 @@
+﻿airport_code,terminal_count,terminal_count_source_type,taxi_pickup_bays,taxi_pickup_bays_source_type,ride_hailing_pickup_bays,ride_hailing_pickup_bays_source_type,private_car_pickup_bays,private_car_pickup_bays_source_type,taxi_buffer_capacity,taxi_buffer_capacity_source_type,ride_hailing_buffer_capacity,ride_hailing_buffer_capacity_source_type,curb_lane_capacity,curb_lane_capacity_source_type
+PVG,2,assumed,52,assumed,40,assumed,44,assumed,520,assumed,340,assumed,680,assumed
+HGH,2,assumed,34,assumed,28,assumed,32,assumed,330,assumed,230,assumed,470,assumed

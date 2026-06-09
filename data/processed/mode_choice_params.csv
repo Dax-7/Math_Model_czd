@@ -1,0 +1,11 @@
+﻿airport_code,period_type,taxi_ratio,taxi_ratio_source_type,ride_hailing_ratio,ride_hailing_ratio_source_type,airport_bus_ratio,airport_bus_ratio_source_type,bus_ratio,bus_ratio_source_type,metro_ratio,metro_ratio_source_type,private_car_ratio,private_car_ratio_source_type,ratio_sum,ratio_sum_source_type
+PVG,late_night,0.45,real,0.27,assumed,0.1,assumed,0.02,assumed,0.04,assumed,0.12,assumed,1.0,calculated_from_real
+PVG,morning_peak,0.15,real,0.22,assumed,0.14,assumed,0.08,assumed,0.25,assumed,0.16,assumed,1.0,calculated_from_real
+PVG,daytime_offpeak,0.15,real,0.24,assumed,0.15,assumed,0.08,assumed,0.23,assumed,0.15,assumed,1.0,calculated_from_real
+PVG,evening_peak,0.22,real_adjusted,0.25,assumed,0.11,assumed,0.05,assumed,0.17,assumed,0.2,assumed,1.0,calculated_from_real
+PVG,night,0.45,real,0.26,assumed,0.08,assumed,0.02,assumed,0.04,assumed,0.15,assumed,1.0,calculated_from_real
+HGH,late_night,0.38,transferred_assumption,0.304364,assumed,0.112727,assumed,0.022545,assumed,0.045091,assumed,0.135273,assumed,1.0,calculated_from_real
+HGH,morning_peak,0.14,transferred_assumption,0.222588,assumed,0.141647,assumed,0.080941,assumed,0.252941,assumed,0.161882,assumed,1.0,calculated_from_real
+HGH,daytime_offpeak,0.14,transferred_assumption,0.242824,assumed,0.151765,assumed,0.080941,assumed,0.232706,assumed,0.151765,assumed,1.0,calculated_from_real
+HGH,evening_peak,0.2,transferred_assumption,0.25641,assumed,0.112821,assumed,0.051282,assumed,0.174359,assumed,0.205128,assumed,1.0,calculated_from_real
+HGH,night,0.38,transferred_assumption,0.293091,assumed,0.090182,assumed,0.022545,assumed,0.045091,assumed,0.169091,assumed,1.0,calculated_from_real
